@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập HK1 - Tin học 3 (Lớp 3A10 - TH Ninh Mỹ)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .explain-box {
+      display: none;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    .explain-box.show {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-sky-50 text-slate-800 min-h-screen pb-16">
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-blue-600 to-sky-500 text-white py-6 px-4 text-center shadow-lg">
+    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">💻 Ôn tập Cuối HK1 – Tin học lớp 3</h1>
+    <p class="mt-1 text-sky-100 text-sm sm:text-base font-medium">Trường Tiểu học Ninh Mỹ • Lớp 3A10 • Năm học 2026–2027</p>
+  </header>
+
+  <!-- Sticky Navigation & Score -->
+  <div class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 px-3 py-3 shadow-sm">
+    <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-center gap-2">
+      <span id="scoreBadge" class="bg-blue-100 text-blue-700 font-bold px-4 py-1.5 rounded-full text-sm">
+        Điểm đúng: 0
+      </span>
+      <button onclick="showTab('part1', this)" class="nav-btn active bg-blue-600 text-white px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-blue-600 transition">
+        Dạng 1: Trắc nghiệm (17)
+      </button>
+      <button onclick="showTab('part2', this)" class="nav-btn bg-white text-slate-700 hover:bg-blue-50 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-slate-300 transition">
+        Dạng 2: Đúng - Sai (5)
+      </button>
+      <button onclick="showTab('part3', this)" class="nav-btn bg-white text-slate-700 hover:bg-blue-50 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-slate-300 transition">
+        Dạng 3: Nối cột (4)
+      </button>
+      <button onclick="showTab('part4', this)" class="nav-btn bg-white text-slate-700 hover:bg-blue-50 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-slate-300 transition">
+        Dạng 4: Điền từ (3)
+      </button>
+      <button onclick="showTab('part5', this)" class="nav-btn bg-white text-slate-700 hover:bg-blue-50 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-slate-300 transition">
+        Dạng 5 &amp; 6: Tự luận
+      </button>
+      <button onclick="resetAll()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-slate-300 transition">
+        ↺ Làm lại
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="max-w-4xl mx-auto px-4 mt-6">
+    <!-- DẠNG 1 -->
+    <section id="part1" class="tab-section">
+      <div class="bg-white border-l-4 border-blue-600 rounded-xl p-4 mb-5 shadow-sm">
+        <h2 class="text-lg sm:text-xl font-bold text-blue-700">Dạng 1. Trắc nghiệm nhiều lựa chọn</h2>
+        <p class="text-slate-600 text-sm mt-1">Em hãy bấm chọn đáp án đúng nhất. Khi chọn đúng, lời giải thích chi tiết sẽ hiện ra ngay bên dưới!</p>
+      </div>
+      <div id="mcq-container" class="space-y-4"></div>
+    </section>
+
+    <!-- DẠNG 2 -->
+    <section id="part2" class="tab-section hidden">
+      <div class="bg-white border-l-4 border-blue-600 rounded-xl p-4 mb-5 shadow-sm">
+        <h2 class="text-lg sm:text-xl font-bold text-blue-700">Dạng 2. Đúng - Sai</h2>
+        <p class="text-slate-600 text-sm mt-1">Em hãy chọn Đ (Đúng) hoặc S (Sai) cho từng nhận định.</p>
+      </div>
+      <div id="tf-container" class="space-y-4"></div>
+    </section>
+
+    <!-- DẠNG 3 -->
+    <section id="part3" class="tab-section hidden">
+      <div class="bg-white border-l-4 border-blue-600 rounded-xl p-4 mb-5 shadow-sm">
+        <h2 class="text-lg sm:text-xl font-bold text-blue-700">Dạng 3. Nối nội dung ở hai cột</h2>
+        <p class="text-slate-600 text-sm mt-1">Em hãy chọn đáp án tương ứng ở cột B cho mỗi mục ở cột A, sau đó bấm <strong>Kiểm tra đáp án</strong>.</p>
+      </div>
+      <div id="match-container" class="space-y-4"></div>
+    </section>
+
+    <!-- DẠNG 4 -->
+    <section id="part4" class="tab-section hidden">
+      <div class="bg-white border-l-4 border-blue-600 rounded-xl p-4 mb-5 shadow-sm">
+        <h2 class="text-lg sm:text-xl font-bold text-blue-700">Dạng 4. Điền từ hoặc cụm từ thích hợp</h2>
+        <p class="text-slate-600 text-sm mt-1">Em hãy chọn từ/cụm từ đúng vào chỗ trống, sau đó bấm <strong>Kiểm tra đáp án</strong>.</p>
+      </div>
+      <div id="fill-container" class="space-y-4"></div>
+    </section>
+
+    <!-- DẠNG 5 & 6 -->
+    <section id="part5" class="tab-section hidden">
+      <div class="bg-white border-l-4 border-blue-600 rounded-xl p-4 mb-5 shadow-sm">
+        <h2 class="text-lg sm:text-xl font-bold text-blue-700">Dạng 5 &amp; 6. Trả lời câu hỏi ngắn &amp; Tình huống thực tế</h2>
+        <p class="text-slate-600 text-sm mt-1">Em hãy tự suy nghĩ câu trả lời trước, rồi bấm <strong>Xem đáp án &amp; giải thích</strong> để đối chiếu nhé!</p>
+      </div>
+      <div id="open-container" class="space-y-4"></div>
+    </section>
+  </main>
+
+  <script>
+    let score = 0;
+    const answeredCorrect = new Set();
+
+    function addScore(key) {
+      if (!answeredCorrect.has(key)) {
+        answeredCorrect.add(key);
+        score++;
+        document.getElementById("scoreBadge").textContent = "Điểm đúng: " + score;
+      }
+    }
+
+    function showTab(id, btn) {
+      document.querySelectorAll(".tab-section").forEach(s => s.classList.add("hidden"));
+      document.getElementById(id).classList.remove("hidden");
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.remove("bg-blue-600", "text-white", "border-blue-600");
+        b.classList.add("bg-white", "text-slate-700", "border-slate-300");
+      });
+      if (btn) {
+        btn.classList.remove("bg-white", "text-slate-700", "border-slate-300");
+        btn.classList.add("bg-blue-600", "text-white", "border-blue-600");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    const mcqData = [
+      {
+        q: "Câu 1. Đọc tờ thông báo viết trên bảng tin của trường: “Ngày mai toàn trường mặc đồng phục thể dục”, bạn Lan biết lịch học và chuẩn bị trang phục. Thông tin trên bảng tin đó thuộc dạng nào?",
+        opts: ["A. Dạng chữ.", "B. Dạng âm thanh.", "C. Dạng hình ảnh.", "D. Dạng âm thanh và hình ảnh."],
+        ans: 0,
+        exp: "Tờ thông báo trên bảng tin được viết bằng chữ để học sinh đọc nên đó là thông tin dạng chữ."
+      },
+      {
+        q: "Câu 2. Một bản nhạc thiếu nhi phát ra từ loa ti vi là thông tin thuộc dạng nào?",
+        opts: ["A. Dạng chữ.", "B. Dạng hình ảnh.", "C. Dạng âm thanh.", "D. Dạng chữ và hình ảnh."],
+        ans: 2,
+        exp: "Bản nhạc phát ra từ loa ti vi được tiếp nhận bằng tai (nghe thấy tiếng nhạc) nên là thông tin dạng âm thanh."
+      },
+      {
+        q: "Câu 3. Trên đường đi học về, bạn Bình thấy bầu trời nổi nhiều mây đen và gió thổi mạnh nên vội vàng đạp xe nhanh hơn để về nhà trước khi trời mưa. Trong tình huống trên, quyết định của bạn Bình là gì?",
+        opts: ["A. Bầu trời nổi nhiều mây đen.", "B. Gió thổi mạnh trên đường.", "C. Đạp xe nhanh hơn để về nhà trước khi trời mưa.", "D. Trời sắp đổ cơn mưa rào."],
+        ans: 2,
+        exp: "Mây đen và gió thổi mạnh là thông tin thu nhận được. Hành động 'đạp xe nhanh hơn để về nhà trước khi trời mưa' chính là quyết định của bạn Bình sau khi xử lí thông tin."
+      },
+      {
+        q: "Câu 4. Tình huống: “Khi nghe thấy tiếng còi xe cứu thương vang lên từ phía sau, chú lái xe ô tô lập tức giảm tốc độ và đánh lái sang lề đường bên phải để nhường đường.” Sau khi nghe thấy tiếng còi xe cứu thương, chú lái xe đã ra quyết định gì?",
+        opts: ["A. Vẫn điều khiển xe đi bình thường.", "B. Tăng tốc để xe chạy nhanh hơn.", "C. Dừng xe lại để nhường đường.", "D. Lập tức giảm tốc độ và đánh lái nhường đường."],
+        ans: 3,
+        exp: "Tiếng còi xe cứu thương là thông tin âm thanh. Dựa vào thông tin đó, chú lái xe quyết định lập tức giảm tốc độ và đánh lái sang phải để nhường đường."
+      },
+      {
+        q: "Câu 5. Khi nhìn thấy đèn giao thông chuyển sang màu đỏ và quyết định dừng xe lại, bộ phận nào của con người đã xử lí thông tin để đưa ra quyết định đó?",
+        opts: ["A. Đôi mắt.", "B. Đôi chân.", "C. Bàn tay.", "D. Bộ não."],
+        ans: 3,
+        exp: "Đôi mắt chỉ tiếp nhận thông tin (nhìn thấy đèn đỏ), còn bộ não mới là cơ quan xử lí thông tin và ra quyết định dừng xe."
+      },
+      {
+        q: "Câu 6. Khi sử dụng máy tính xách tay, em dùng bộ phận nào gắn liền trên máy để thay thế cho chuột máy tính rời?",
+        opts: ["A. Màn hình.", "B. Vùng cảm ứng chuột.", "C. Loa.", "D. Dây sạc pin."],
+        ans: 1,
+        exp: "Trên máy tính xách tay (laptop), vùng cảm ứng chuột (touchpad) được gắn liền trên thân máy để thay thế cho chuột máy tính rời."
+      },
+      {
+        q: "Câu 7. Chuột máy tính thông thường có ba bộ phận chính nào sau đây?",
+        opts: ["A. Nút trái, nút phải và nút cuộn.", "B. Nút nguồn, nút trái và nút giữa.", "C. Nút phải, phím dấu cách và nút cuộn.", "D. Nút Enter, nút trái và nút phải."],
+        ans: 0,
+        exp: "Chuột máy tính thông thường có 3 bộ phận chính là nút trái, nút phải và nút cuộn ở giữa."
+      },
+      {
+        q: "Câu 8. Khi máy tính để bàn đang hoạt động, việc làm nào dưới đây có thể gây hỏng phần mềm hoặc thiết bị?",
+        opts: ["A. Đóng các phần mềm đang mở trước khi tắt máy.", "B. Dùng chổi mềm phủi bụi nhẹ nhàng trên bàn phím.", "C. Rút phích cắm điện đột ngột khi máy tính đang chạy.", "D. Ngồi thẳng lưng, hai chân đặt ngay ngắn trên mặt sàn."],
+        ans: 2,
+        exp: "Rút phích cắm điện đột ngột khi máy đang chạy có thể làm mất dữ liệu đang mở, hỏng phần mềm và gây hại cho phần cứng máy tính."
+      },
+      {
+        q: "Câu 9. Thao tác nháy đúp chuột được thực hiện như thế nào?",
+        opts: ["A. Nhấn nút trái chuột một lần rồi thả ngón tay ra.", "B. Nhấn nhanh hai lần liên tiếp nút trái chuột rồi thả ngón tay ra.", "C. Nhấn giữ nút trái chuột rồi kéo chuột sang vị trí khác.", "D. Nhấn nút phải chuột một lần rồi lăn nút cuộn."],
+        ans: 1,
+        exp: "Nháy đúp chuột là nhấn nhanh 2 lần liên tiếp vào nút trái chuột rồi thả ngón tay ra (thường dùng để mở phần mềm hoặc thư mục)."
+      },
+      {
+        q: "Câu 10. Để mở một phần mềm luyện tập sử dụng chuột có biểu tượng nằm trên màn hình nền, sau đó chọn một nút lệnh ở bên trong cửa sổ phần mềm đó, em thực hiện lần lượt hai thao tác chuột nào sau đây?",
+        opts: ["A. Nháy đúp chuột vào biểu tượng phần mềm, sau đó nháy chuột vào nút lệnh.", "B. Lăn nút cuộn chuột vào biểu tượng phần mềm, sau đó kéo thả nút lệnh.", "C. Nháy nút phải chuột vào biểu tượng phần mềm, sau đó di chuyển chuột ra ngoài.", "D. Kéo thả biểu tượng phần mềm, sau đó nhấn giữ nút phải chuột."],
+        ans: 0,
+        exp: "Muốn mở phần mềm trên màn hình nền ta nháy đúp chuột; muốn chọn một nút lệnh bên trong cửa sổ phần mềm ta nháy chuột (1 lần nút trái)."
+      },
+      {
+        q: "Câu 11. Trong khu vực chính của bàn phím máy tính, các phím Q, W, E, R, T, Y, U, I, O, P nằm ở hàng phím nào sau đây?",
+        opts: ["A. Hàng phím số.", "B. Hàng phím trên.", "C. Hàng phím cơ sở.", "D. Hàng phím dưới."],
+        ans: 1,
+        exp: "Dãy phím chữ Q, W, E, R, T, Y, U, I, O, P nằm ở hàng phím trên (phía trên hàng phím cơ sở)."
+      },
+      {
+        q: "Câu 12. Trong khu vực chính của bàn phím máy tính, các phím chữ cái A, S, D, F, G, H, J, K, L nằm ở hàng phím nào?",
+        opts: ["A. Hàng phím số.", "B. Hàng phím trên.", "C. Hàng phím cơ sở.", "D. Hàng phím dưới."],
+        ans: 2,
+        exp: "Các phím A, S, D, F, G, H, J, K, L nằm ở hàng phím cơ sở — nơi có 2 phím có gờ là F và J để đặt 2 ngón trỏ."
+      },
+      {
+        q: "Câu 13. Câu nào sau đây nói đúng về thông tin trên Internet?",
+        opts: ["A. Mọi thông tin trên Internet lúc nào cũng hoàn toàn chính xác.", "B. Thông tin trên Internet rất đa dạng, phong phú và được cập nhật thường xuyên.", "C. Trên Internet chỉ có trò chơi, không có thông tin phục vụ học tập.", "D. Toàn bộ thông tin trên Internet đều có sẵn trong máy tính, không cần nối mạng."],
+        ans: 1,
+        exp: "Internet có rất nhiều thông tin đa dạng, phong phú và luôn được cập nhật mới thường xuyên. Tuy nhiên không phải thông tin nào cũng chính xác hay phù hợp với học sinh."
+      },
+      {
+        q: "Câu 14. Cuối tuần, máy tính ở nhà bạn Nam bị mất kết nối mạng Internet. Theo em, việc nào sau đây bạn Nam không thể thực hiện được trên chiếc máy tính đó khi chưa có mạng Internet?",
+        opts: ["A. Mở phần mềm Notepad đã cài sẵn để luyện gõ bàn phím.", "B. Mở phần mềm luyện tập sử dụng chuột đã cài sẵn trên máy tính.", "C. Truy cập trang web báo Thiếu niên Tiền phong để đọc tin tức mới nhất hôm nay.", "D. Xem lại những bức ảnh gia đình đã được lưu sẵn trong máy tính."],
+        ans: 2,
+        exp: "Các phần mềm cài sẵn hoặc ảnh lưu sẵn trong máy không cần mạng Internet vẫn mở được. Riêng việc truy cập trang web đọc tin tức mới nhất thì bắt buộc phải có kết nối Internet."
+      },
+      {
+        q: "Câu 15. Khi máy tính được kết nối Internet, em có thể truy cập các trang web phù hợp với lứa tuổi học sinh lớp 3 để làm việc nào sau đây?",
+        opts: ["A. Nghe các bài hát thiếu nhi, xem chương trình khoa học vui hoặc đọc truyện cổ tích.", "B. Sửa chữa phần vỏ nhựa bị vỡ của chuột máy tính.", "C. Làm sạch bụi bẩn bám trên mặt bàn phím.", "D. Tăng độ dài cho dây cắm điện của máy tính."],
+        ans: 0,
+        exp: "Internet cung cấp thông tin và nội dung giải trí/học tập như nghe nhạc thiếu nhi, xem khoa học vui, đọc truyện cổ tích. Các việc B, C, D là thao tác vật lí ngoài đời thực."
+      },
+      {
+        q: "Câu 16. Trong phần mềm luyện tập chuột Basic Mouse Skills, khi muốn luyện tập lại từ đầu, em nhấn phím nào?",
+        opts: ["A. Phím N.", "B. Phím F2.", "C. Phím Q.", "D. Phím dấu cách."],
+        ans: 1,
+        exp: "Trong Basic Mouse Skills: phím F2 dùng để bắt đầu luyện tập lại từ đầu (phím N chuyển sang mức tiếp theo, phím Q thoát phần mềm)."
+      },
+      {
+        q: "Câu 17. Đặt màn hình máy tính ở vị trí ... và tránh nguồn sáng chiếu thẳng vào màn hình để không bị loá mắt.",
+        opts: ["A. cao hơn đỉnh đầu", "B. thấp ngang đầu gối", "C. ngang tầm mắt", "D. sát ngay trước mặt"],
+        ans: 2,
+        exp: "Khi ngồi dùng máy tính đúng tư thế, màn hình cần đặt ngang tầm mắt và cách mắt khoảng 50 – 80 cm để bảo vệ mắt và cổ."
+      }
+    ];
+
+    const tfData = [
+      {
+        title: "Câu 17. Về vai trò của thông tin và quyết định:",
+        items: [
+          { t: "a) Khi thông tin thời tiết thay đổi (ví dụ: báo trời nắng thay vì trời mưa), quyết định chọn trang phục hoặc hoạt động của em cũng có thể thay đổi cho phù hợp.", ans: true, exp: "Đúng! Thông tin thay đổi thì quyết định của con người cũng thay đổi cho phù hợp." },
+          { t: "b) Con người vẫn luôn chọn được trang phục phù hợp khi không cần biết bất kì thông tin nào về thời tiết hay nơi mình sẽ đến.", ans: false, exp: "Sai! Cần có thông tin về thời tiết và nơi sẽ đến thì mới chọn được trang phục phù hợp." }
+        ]
+      },
+      {
+        title: "Câu 18. Về an toàn thiết bị và cách khởi động máy tính:",
+        items: [
+          { t: "a) Khi đang sử dụng máy tính, em có thể đặt cốc nước lọc ngay sát bàn phím để tiện uống nước trong lúc học.", ans: false, exp: "Sai! Tuyệt đối không để nước sát bàn phím vì nếu đổ nước sẽ gây chập, hỏng máy tính." },
+          { t: "b) Khi khởi động máy tính để bàn đúng cách, em nhấn nút nguồn trên thân máy và bật màn hình (nếu màn hình chưa bật), sau đó chờ máy tính sẵn sàng rồi mới thao tác.", ans: true, exp: "Đúng! Đó là quy trình khởi động máy tính để bàn an toàn và đúng cách." }
+        ]
+      },
+      {
+        title: "Câu 19. Về các bộ phận máy tính và an toàn điện:",
+        items: [
+          { t: "a) Bốn bộ phận cơ bản của máy tính để bàn gồm: thân máy, màn hình, bàn phím và loa.", ans: false, exp: "Sai! Bốn bộ phận cơ bản của máy tính để bàn gồm: thân máy, màn hình, bàn phím và chuột (không phải loa)." },
+          { t: "b) Không nên vừa sạc pin vừa sử dụng điện thoại thông minh hoặc máy tính bảng.", ans: true, exp: "Đúng! Vừa sạc vừa dùng dễ làm nóng máy, chai pin và có nguy cơ mất an toàn điện." }
+        ]
+      },
+      {
+        title: "Câu 20. Về cách đặt tay và gõ bàn phím:",
+        items: [
+          { t: "a) Khi gõ xong một phím ở hàng phím trên, em cần đưa ngón tay trở về vị trí xuất phát trên hàng phím cơ sở.", ans: true, exp: "Đúng! Quy tắc gõ 10 ngón là gõ xong luôn rút ngón tay về hàng phím cơ sở." },
+          { t: "b) Khi đặt tay ở vị trí xuất phát, em đặt hai ngón tay cái lên hai phím có gờ F và J.", ans: false, exp: "Sai! Hai ngón trỏ đặt lên phím có gờ F và J; hai ngón cái đặt lên phím dấu cách." }
+        ]
+      },
+      {
+        title: "Câu 21. Về khám phá thông tin trên Internet:",
+        items: [
+          { t: "a) Khi truy cập Internet tìm bài học, em cần được bố mẹ hoặc thầy cô cho phép và hướng dẫn.", ans: true, exp: "Đúng! Học sinh lớp 3 cần có người lớn cho phép và hướng dẫn khi dùng Internet để đảm bảo an toàn." },
+          { t: "b) Mọi trang thông tin trên Internet đều phù hợp với lứa tuổi học sinh lớp 3.", ans: false, exp: "Sai! Trên Internet có cả những nội dung chưa phù hợp với trẻ em nên cần chọn lọc và nhờ người lớn hướng dẫn." }
+        ]
+      }
+    ];
+
+    const matchData = [
+      {
+        title: "Câu 22. Nối tình huống / tín hiệu đầu vào với hành động / kết quả xử lí tương ứng:",
+        choices: [
+          { val: "a", text: "a) Thiết bị tạo ra và lưu lại bức ảnh cánh đồng lúa." },
+          { val: "b", text: "b) Người chơi chạy ngược chiều gió để dây căng ra." },
+          { val: "c", text: "c) Bếp tăng mức nhiệt nấu ăn." },
+          { val: "d", text: "d) Quạt quay theo đúng mức gió đã chọn." }
+        ],
+        rows: [
+          { label: "1. Nhấn nút dấu cộng (+) trên bếp từ", ans: "c" },
+          { label: "2. Chạm nút chụp ảnh trên điện thoại hướng về cánh đồng lúa", ans: "a" },
+          { label: "3. Bấm nút số tốc độ trên điều khiển quạt điện", ans: "d" },
+          { label: "4. Thấy dây diều bị chùng, diều không lên cao", ans: "b" }
+        ],
+        exp: "Đáp án đúng: 1-c, 2-a, 3-d, 4-b. Mỗi tín hiệu đầu vào được thiết bị hoặc con người xử lí để đưa ra kết quả/hành động phù hợp."
+      },
+      {
+        title: "Câu 23. Nối mỗi thiết bị máy tính ở cột A với chức năng sơ lược phù hợp ở cột B:",
+        choices: [
+          { val: "a", text: "a) Chứa bộ xử lí và nhiều chi tiết quan trọng giúp điều khiển mọi hoạt động của máy tính." },
+          { val: "b", text: "b) Đưa thông tin dạng âm thanh từ máy tính ra ngoài để người dùng nghe được." },
+          { val: "c", text: "c) Vừa hiển thị kết quả làm việc vừa là thiết bị tiếp nhận thông tin vào khi người dùng chạm tay." },
+          { val: "d", text: "d) Tiếp nhận thông tin vào máy tính thông qua việc gõ các phím chữ, số và kí hiệu." }
+        ],
+        rows: [
+          { label: "1. Loa máy tính", ans: "b" },
+          { label: "2. Bàn phím máy tính", ans: "d" },
+          { label: "3. Màn hình cảm ứng (máy tính bảng, điện thoại)", ans: "c" },
+          { label: "4. Thân máy tính", ans: "a" }
+        ],
+        exp: "Đáp án đúng: 1-b, 2-d, 3-c, 4-a."
+      },
+      {
+        title: "Câu 24. Nối tên bài chọn trong mục Course (Kiran's Typing Tutor) với hàng phím tương ứng:",
+        choices: [
+          { val: "a", text: "a) Hàng phím dưới (Z, X, C, V, B, N, M)" },
+          { val: "b", text: "b) Hàng phím cơ sở (A, S, D, F, G, H, J, K, L)" },
+          { val: "c", text: "c) Hàng phím số (1, 2, 3, 4, 5, 6, 7, 8, 9, 0)" },
+          { val: "d", text: "d) Hàng phím trên (Q, W, E, R, T, Y, U, I, O, P)" }
+        ],
+        rows: [
+          { label: "1. HomeKeys-Qwerty", ans: "b" },
+          { label: "2. UpperKeys-Qwerty", ans: "d" },
+          { label: "3. LowerKeys-Qwerty", ans: "a" },
+          { label: "4. NumericKeys-Qwerty", ans: "c" }
+        ],
+        exp: "Đáp án đúng: 1-b (Home = cơ sở), 2-d (Upper = trên), 3-a (Lower = dưới), 4-c (Numeric = số)."
+      },
+      {
+        title: "Câu 25. Nối thao tác chuột với công việc phù hợp trên màn hình máy tính:",
+        choices: [
+          { val: "a", text: "a) Mở bảng chọn lệnh của một biểu tượng trên màn hình nền." },
+          { val: "b", text: "b) Di chuyển một biểu tượng từ vị trí này sang vị trí khác." },
+          { val: "c", text: "c) Chọn một biểu tượng hoặc chọn nút lệnh bên trong phần mềm." },
+          { val: "d", text: "d) Khởi động phần mềm trên màn hình nền hoặc mở một thư mục." }
+        ],
+        rows: [
+          { label: "1. Nháy chuột (1 lần nút trái)", ans: "c" },
+          { label: "2. Nháy nút phải chuột", ans: "a" },
+          { label: "3. Nháy đúp chuột", ans: "d" },
+          { label: "4. Kéo thả chuột", ans: "b" }
+        ],
+        exp: "Đáp án đúng: 1-c, 2-a, 3-d, 4-b."
+      }
+    ];
+
+    const fillData = [
+      {
+        title: "Câu 26. Chọn từ trong ngoặc: (hình ảnh, âm thanh, chữ)",
+        parts: [
+          "Trong trang sách giáo khoa, dòng chữ viết bài học là thông tin dạng ",
+          { opts: ["hình ảnh", "âm thanh", "chữ"], ans: "chữ" },
+          ", tranh minh hoạ vẽ con vật là thông tin dạng ",
+          { opts: ["hình ảnh", "âm thanh", "chữ"], ans: "hình ảnh" },
+          ", còn tiếng cô giáo đọc bài là thông tin dạng ",
+          { opts: ["hình ảnh", "âm thanh", "chữ"], ans: "âm thanh" },
+          "."
+        ],
+        exp: "(1) chữ – (2) hình ảnh – (3) âm thanh."
+      },
+      {
+        title: "Câu 27. Chọn từ trong ngoặc: (cận thị, vẹo cột sống, 30 phút, 50 – 80 cm)",
+        parts: [
+          "Khi dùng máy tính, em cần ngồi thẳng lưng, giữ khoảng cách từ mắt đến màn hình khoảng ",
+          { opts: ["cận thị", "vẹo cột sống", "30 phút", "50 – 80 cm"], ans: "50 – 80 cm" },
+          " và nên nghỉ ngơi, thư giãn sau khoảng ",
+          { opts: ["cận thị", "vẹo cột sống", "30 phút", "50 – 80 cm"], ans: "30 phút" },
+          " sử dụng máy tính để phòng tránh nguy cơ mắc bệnh ",
+          { opts: ["cận thị", "vẹo cột sống", "30 phút", "50 – 80 cm"], ans: "cận thị" },
+          " và ",
+          { opts: ["cận thị", "vẹo cột sống", "30 phút", "50 – 80 cm"], ans: "vẹo cột sống" },
+          "."
+        ],
+        exp: "(1) 50 – 80 cm – (2) 30 phút – (3) cận thị – (4) vẹo cột sống (hai vị trí cuối có thể đổi chỗ cho nhau)."
+      },
+      {
+        title: "Câu 28. Chọn từ trong ngoặc: (cơ sở, F và J, dấu cách, ngón trỏ)",
+        parts: [
+          "Khi bắt đầu gõ bàn phím, em đặt hai ",
+          { opts: ["cơ sở", "F và J", "dấu cách", "ngón trỏ"], ans: "ngón trỏ" },
+          " lên hai phím có gờ là ",
+          { opts: ["cơ sở", "F và J", "dấu cách", "ngón trỏ"], ans: "F và J" },
+          ", hai ngón cái đặt lên phím ",
+          { opts: ["cơ sở", "F và J", "dấu cách", "ngón trỏ"], ans: "dấu cách" },
+          " và các ngón tay còn lại đặt tương ứng trên hàng phím ",
+          { opts: ["cơ sở", "F và J", "dấu cách", "ngón trỏ"], ans: "cơ sở" },
+          "."
+        ],
+        exp: "(1) ngón trỏ – (2) F và J – (3) dấu cách – (4) cơ sở."
+      }
+    ];
+
+    const openData = [
+      {
+        q: "Câu 29. Em hãy kể tên 2 loại thiết bị máy tính thông dụng có màn hình cảm ứng dùng để tiếp nhận thông tin vào mà không cần bàn phím, chuột rời.",
+        a: "Hai thiết bị thông dụng là: <strong>điện thoại thông minh (smartphone)</strong> và <strong>máy tính bảng (tablet)</strong>."
+      },
+      {
+        q: "Câu 30. Dựa vào các gợi ý (Power, Start, Shut down, tắt màn hình, đóng các phần mềm đang mở), em hãy viết đúng thứ tự các bước tắt máy tính để bàn an toàn.",
+        a: "Bước 1: Đóng các phần mềm đang mở → Bước 2: Nháy chọn nút <strong>Start</strong> → Bước 3: Chọn <strong>Power</strong> → Bước 4: Chọn <strong>Shut down</strong> → Bước 5: Tắt màn hình (khi đèn báo trên thân máy đã tắt hẳn)."
+      },
+      {
+        q: "Câu 31. Nêu ngắn gọn tác dụng của từng phím / thao tác trong phần mềm Basic Mouse Skills và khi xem bài trình chiếu:",
+        a: "a) Phím <strong>N</strong>: chuyển sang mức luyện tập tiếp theo (Next level).<br>b) Phím <strong>Q</strong>: thoát khỏi phần mềm (Quit).<br>c) Lăn nút cuộn chuột lùi: chuyển xuống trang/nội dung phía dưới."
+      },
+      {
+        q: "Câu 32. Sáng thứ Hai, Nam xem dự báo thời tiết báo “chiều nay có mưa rào và dông”, mẹ dặn “nếu thấy trời mưa con nhớ mặc áo mưa nhé”.",
+        a: "a) Thông tin Nam thu nhận được: dự báo chiều nay có mưa rào và dông, lời dặn của mẹ.<br>b) Nam nên quyết định mang theo <strong>áo mưa (hoặc ô)</strong>.<br>c) Bộ phận xử lí thông tin là <strong>bộ não</strong>."
+      },
+      {
+        q: "Câu 33. Trong giờ thực hành, bạn Hà thấy dây cắm nguồn phía sau máy tính bị lỏng và có mùi khét nhẹ. Hà định tự tay cắm chặt lại phích cắm vào ổ điện.",
+        a: "a) Việc Hà định làm là <strong>sai</strong> vì rất nguy hiểm, có thể bị điện giật hoặc gây chập cháy.<br>b) Khuyên Hà tuyệt đối không chạm vào dây điện và ổ điện, <strong>báo ngay cho thầy cô giáo</strong> xử lí."
+      },
+      {
+        q: "Câu 34. Máy tính nhà Minh đang mất kết nối mạng Internet, trong máy có sẵn ảnh gia đình và phần mềm Kiran's Typing Tutor.",
+        a: "a) Minh <strong>không thể</strong> tìm bài viết mới trên trang web vì máy tính chưa có kết nối Internet.<br>b) Khi gặp trang web khó hiểu hoặc có hình ảnh bạo lực gây sợ hãi, Minh cần <strong>tắt ngay trang web đó (không xem tiếp) và báo cho bố mẹ hoặc thầy cô</strong>."
+      },
+      {
+        q: "Câu 35. Bạn Khoa muốn mở phần mềm Basic Mouse Skills trên màn hình nền. Khoa đặt ngón giữa lên nút trái chuột, rồi nháy nút phải chuột 1 lần vào biểu tượng nhưng phần mềm không mở ra.",
+        a: "a) 2 lỗi sai: (1) Đặt sai ngón tay (đặt ngón giữa lên nút trái chuột); (2) Thao tác sai (nháy nút phải 1 lần thay vì nháy đúp nút trái).<br>b) Cách làm đúng: Cầm chuột bằng tay phải, đặt <strong>ngón trỏ lên nút trái</strong>, <strong>ngón giữa lên nút phải</strong>; sau đó <strong>nháy đúp (nhấn nhanh 2 lần) nút trái chuột</strong> vào biểu tượng phần mềm."
+      }
+    ];
+
+    function renderMCQ() {
+      const box = document.getElementById("mcq-container");
+      box.innerHTML = "";
+      mcqData.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-2xl p-5 shadow-sm border border-slate-200";
+        card.innerHTML = `<div class="font-bold text-slate-900 mb-3 text-base">${item.q}</div>`;
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "grid gap-2";
+        const fbWrong = document.createElement("div");
+        fbWrong.className = "hidden mt-2 text-red-600 font-semibold text-sm";
+        fbWrong.textContent = "Chưa đúng rồi, em thử chọn lại nhé!";
+        const exp = document.createElement("div");
+        exp.className = "explain-box mt-3 p-3 rounded-xl bg-green-50 border-l-4 border-green-500 text-green-900 text-sm";
+        exp.innerHTML = `<strong>✅ Chính xác! Giải thích:</strong> ${item.exp}`;
+
+        item.opts.forEach((opt, oi) => {
+          const btn = document.createElement("button");
+          btn.className = "text-left px-4 py-3 rounded-xl border-2 border-slate-200 bg-slate-50 hover:border-blue-500 hover:bg-blue-50 text-slate-800 text-sm sm:text-base transition";
+          btn.textContent = opt;
+          btn.onclick = () => {
+            if (oi === item.ans) {
+              optsDiv.querySelectorAll("button").forEach(b => b.disabled = true);
+              btn.classList.remove("border-slate-200", "bg-slate-50");
+              btn.classList.add("border-green-500", "bg-green-100", "text-green-900", "font-semibold");
+              fbWrong.classList.add("hidden");
+              exp.classList.add("show");
+              addScore("mcq-" + idx);
+            } else {
+              btn.classList.remove("border-slate-200", "bg-slate-50");
+              btn.classList.add("border-red-400", "bg-red-50", "text-red-800");
+              btn.disabled = true;
+              fbWrong.classList.remove("hidden");
+            }
+          };
+          optsDiv.appendChild(btn);
+        });
+        card.appendChild(optsDiv);
+        card.appendChild(fbWrong);
+        card.appendChild(exp);
+        box.appendChild(card);
+      });
+    }
+
+    function renderTF() {
+      const box = document.getElementById("tf-container");
+      box.innerHTML = "";
+      tfData.forEach((q, qi) => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-2xl p-5 shadow-sm border border-slate-200";
+        card.innerHTML = `<div class="font-bold text-slate-900 mb-3 text-base">${q.title}</div>`;
+        q.items.forEach((it, ii) => {
+          const row = document.createElement("div");
+          row.className = "py-3 border-b border-dashed border-slate-200 last:border-none";
+          const top = document.createElement("div");
+          top.className = "flex flex-wrap items-center justify-between gap-3";
+          const txt = document.createElement("div");
+          txt.className = "flex-1 min-w-[240px] text-sm sm:text-base";
+          txt.textContent = it.t;
+          const act = document.createElement("div");
+          act.className = "flex gap-2";
+          const exp = document.createElement("div");
+          exp.className = "explain-box mt-2 p-3 rounded-xl bg-green-50 border-l-4 border-green-500 text-green-900 text-sm";
+          exp.innerHTML = `<strong>✅ Giải thích:</strong> ${it.exp}`;
+
+          [{ label: "Đúng (Đ)", val: true }, { label: "Sai (S)", val: false }].forEach(c => {
+            const b = document.createElement("button");
+            b.className = "px-3 py-1.5 rounded-lg border-2 border-slate-300 bg-white font-semibold text-sm hover:bg-slate-50 transition";
+            b.textContent = c.label;
+            b.onclick = () => {
+              if (c.val === it.ans) {
+                b.classList.remove("border-slate-300", "bg-white");
+                b.classList.add("border-green-500", "bg-green-100", "text-green-900");
+                act.querySelectorAll("button").forEach(x => x.disabled = true);
+                exp.classList.add("show");
+                addScore(`tf-${qi}-${ii}`);
+              } else {
+                b.classList.remove("border-slate-300", "bg-white");
+                b.classList.add("border-red-400", "bg-red-50", "text-red-800");
+                b.disabled = true;
+              }
+            };
+            act.appendChild(b);
+          });
+          top.appendChild(txt);
+          top.appendChild(act);
+          row.appendChild(top);
+          row.appendChild(exp);
+          card.appendChild(row);
+        });
+        box.appendChild(card);
+      });
+    }
+
+    function renderMatch() {
+      const box = document.getElementById("match-container");
+      box.innerHTML = "";
+      matchData.forEach((m, mi) => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-2xl p-5 shadow-sm border border-slate-200";
+        card.innerHTML = `<div class="font-bold text-slate-900 mb-3 text-base">${m.title}</div>`;
+        const grid = document.createElement("div");
+        grid.className = "space-y-2.5";
+        const selects = [];
+        m.rows.forEach(r => {
+          const row = document.createElement("div");
+          row.className = "flex flex-col sm:flex-row sm:items-center gap-2 bg-slate-50 p-3 rounded-xl";
+          const lbl = document.createElement("div");
+          lbl.className = "sm:w-1/2 font-medium text-sm sm:text-base";
+          lbl.textContent = r.label;
+          const sel = document.createElement("select");
+          sel.className = "sm:w-1/2 p-2 rounded-lg border-2 border-slate-300 bg-white text-sm";
+          sel.innerHTML = `<option value="">-- Chọn đáp án cột B --</option>` +
+            m.choices.map(c => `<option value="${c.val}">${c.text}</option>`).join("");
+          selects.push({ sel, ans: r.ans });
+          row.appendChild(lbl);
+          row.appendChild(sel);
+          grid.appendChild(row);
+        });
+        const btn = document.createElement("button");
+        btn.className = "mt-3 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl font-semibold text-sm transition";
+        btn.textContent = "Kiểm tra đáp án";
+        const exp = document.createElement("div");
+        exp.className = "explain-box mt-3 p-3 rounded-xl bg-green-50 border-l-4 border-green-500 text-green-900 text-sm";
+        const fb = document.createElement("div");
+        fb.className = "hidden mt-2 text-red-600 font-semibold text-sm";
+
+        btn.onclick = () => {
+          let ok = 0;
+          selects.forEach(s => {
+            if (s.sel.value === s.ans) {
+              s.sel.classList.remove("border-slate-300", "border-red-400", "bg-red-50");
+              s.sel.classList.add("border-green-500", "bg-green-50");
+              ok++;
+            } else {
+              s.sel.classList.remove("border-slate-300", "border-green-500", "bg-green-50");
+              s.sel.classList.add("border-red-400", "bg-red-50");
+            }
+          });
+          if (ok === selects.length) {
+            fb.classList.add("hidden");
+            exp.innerHTML = `<strong>✅ Xuất sắc!</strong> ${m.exp}`;
+            exp.classList.add("show");
+            addScore("match-" + mi);
+          } else {
+            fb.textContent = `Em nối đúng ${ok}/${selects.length} mục. Các ô màu đỏ em chọn lại nhé!`;
+            fb.classList.remove("hidden");
+          }
+        };
+        card.appendChild(grid);
+        card.appendChild(btn);
+        card.appendChild(fb);
+        card.appendChild(exp);
+        box.appendChild(card);
+      });
+    }
+
+    function renderFill() {
+      const box = document.getElementById("fill-container");
+      box.innerHTML = "";
+      fillData.forEach((f, fi) => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-2xl p-5 shadow-sm border border-slate-200";
+        card.innerHTML = `<div class="font-bold text-slate-900 mb-3 text-base">${f.title}</div>`;
+        const p = document.createElement("div");
+        p.className = "text-sm sm:text-base leading-loose";
+        const selects = [];
+        f.parts.forEach(part => {
+          if (typeof part === "string") {
+            p.appendChild(document.createTextNode(part));
+          } else {
+            const sel = document.createElement("select");
+            sel.className = "mx-1 px-2 py-1 rounded-lg border-2 border-slate-300 bg-white text-sm font-medium";
+            sel.innerHTML = `<option value="">-- chọn --</option>` +
+              part.opts.map(o => `<option value="${o}">${o}</option>`).join("");
+            selects.push({ sel, ans: part.ans });
+            p.appendChild(sel);
+          }
+        });
+        const btn = document.createElement("button");
+        btn.className = "mt-4 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl font-semibold text-sm transition";
+        btn.textContent = "Kiểm tra đáp án";
+        const exp = document.createElement("div");
+        exp.className = "explain-box mt-3 p-3 rounded-xl bg-green-50 border-l-4 border-green-500 text-green-900 text-sm";
+        const fb = document.createElement("div");
+        fb.className = "hidden mt-2 text-red-600 font-semibold text-sm";
+
+        btn.onclick = () => {
+          let ok = 0;
+          selects.forEach(s => {
+            if (s.sel.value === s.ans) {
+              s.sel.classList.remove("border-slate-300", "border-red-400", "bg-red-50");
+              s.sel.classList.add("border-green-500", "bg-green-50");
+              ok++;
+            } else {
+              s.sel.classList.remove("border-slate-300", "border-green-500", "bg-green-50");
+              s.sel.classList.add("border-red-400", "bg-red-50");
+            }
+          });
+          if (ok === selects.length) {
+            fb.classList.add("hidden");
+            exp.innerHTML = `<strong>✅ Chính xác!</strong> ${f.exp}`;
+            exp.classList.add("show");
+            addScore("fill-" + fi);
+          } else {
+            fb.textContent = `Em điền đúng ${ok}/${selects.length} chỗ trống. Em xem lại ô màu đỏ nhé!`;
+            fb.classList.remove("hidden");
+          }
+        };
+        card.appendChild(p);
+        card.appendChild(btn);
+        card.appendChild(fb);
+        card.appendChild(exp);
+        box.appendChild(card);
+      });
+    }
+
+    function renderOpen() {
+      const box = document.getElementById("open-container");
+      box.innerHTML = "";
+      openData.forEach(o => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-2xl p-5 shadow-sm border border-slate-200";
+        card.innerHTML = `<div class="font-bold text-slate-900 mb-3 text-base">${o.q}</div>`;
+        const btn = document.createElement("button");
+        btn.className = "bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl font-semibold text-sm transition";
+        btn.textContent = "Xem đáp án & giải thích";
+        const exp = document.createElement("div");
+        exp.className = "explain-box mt-3 p-3 rounded-xl bg-green-50 border-l-4 border-green-500 text-green-900 text-sm leading-relaxed";
+        exp.innerHTML = o.a;
+        btn.onclick = () => {
+          exp.classList.toggle("show");
+          btn.textContent = exp.classList.contains("show") ? "Ẩn đáp án" : "Xem đáp án & giải thích";
+        };
+        card.appendChild(btn);
+        card.appendChild(exp);
+        box.appendChild(card);
+      });
+    }
+
+    function resetAll() {
+      score = 0;
+      answeredCorrect.clear();
+      document.getElementById("scoreBadge").textContent = "Điểm đúng: 0";
+      renderMCQ();
+      renderTF();
+      renderMatch();
+      renderFill();
+      renderOpen();
+    }
+
+    resetAll();
+  </script>
+</body>
+</html>
